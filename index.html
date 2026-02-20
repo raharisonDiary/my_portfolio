@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAHARISON Narovana Lanja | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root[data-theme="dark"] {
+            --bg: #0b0f19; 
+            --card-bg: #161b2a; 
+            --accent: #00d2ff; 
+            --text-main: #e2e8f0; 
+            --text-muted: #94a3b8; 
+            --nav-bg: rgba(11, 15, 25, 0.9);
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+        :root[data-theme="light"] {
+            --bg: #f8fafc; 
+            --card-bg: #ffffff; 
+            --accent: #2563eb; 
+            --text-main: #0f172a; 
+            --text-muted: #475569; 
+            --nav-bg: rgba(248, 250, 252, 0.9);
+            --glass: rgba(0, 0, 0, 0.05);
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; margin: 0; padding: 0; }
+        
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: var(--bg);
+            background-image: radial-gradient(circle at 0% 0%, rgba(0, 210, 255, 0.08) 0%, transparent 50%),
+                              radial-gradient(circle at 100% 100%, rgba(0, 210, 255, 0.05) 0%, transparent 50%);
+            color: var(--text-main); 
+            transition: 0.3s; 
+            overflow-x: hidden; 
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .reveal { animation: fadeInUp 0.8s ease forwards; }
+
+        nav {
+            position: fixed; top: 0; width: 100%; 
+            display: grid; grid-template-columns: 1fr auto 1fr;
+            align-items: center; padding: 15px 8%; 
+            background: var(--nav-bg); backdrop-filter: blur(15px); 
+            z-index: 1000; border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+        }
+        .logo { font-weight: 700; font-size: 1.5rem; justify-self: start; cursor: pointer; }
+        .logo span { color: var(--accent); }
+        .controls { display: flex; gap: 10px; justify-self: center; }
+        .nav-right { justify-self: end; display: flex; align-items: center; }
+        .nav-links { display: flex; gap: 25px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-main); font-weight: 500; transition: 0.3s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background: var(--accent); transition: 0.3s; }
+        .nav-links a:hover::after { width: 100%; }
+
+        .btn-ctrl { 
+            cursor: pointer; background: var(--card-bg); color: var(--text-main); 
+            border: 1px solid var(--accent); padding: 5px 12px; border-radius: 8px; font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-ctrl:hover { background: var(--accent); color: #000; }
+        .hamburger { display: none; cursor: pointer; font-size: 1.5rem; margin-left: 20px; }
+
+        /* Floating Sidebar */
+        .social-sidebar {
+            position: fixed; left: 20px; bottom: 50%; transform: translateY(50%);
+            display: flex; flex-direction: column; gap: 15px; z-index: 999;
+        }
+        .social-sidebar a {
+            width: 40px; height: 40px; background: var(--card-bg); color: var(--text-main);
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; border: 1px solid var(--accent);
+            text-decoration: none; transition: 0.3s; font-size: 1.1rem;
+        }
+        .social-sidebar a:hover { background: var(--accent); color: #000; transform: translateX(5px); }
+
+        section { padding: 140px 8% 80px; min-height: 100vh; }
+        .hero { display: flex; align-items: center; justify-content: space-between; gap: 50px; }
+        .hero h1 { font-size: 3.2rem; line-height: 1.2; }
+        .hero h1 span { color: var(--accent); }
+        
+        /* Hero Social Icons */
+        .hero-socials { display: flex; gap: 20px; margin-top: 25px; }
+        .hero-socials a {
+            font-size: 1.5rem; color: var(--text-muted); transition: 0.3s;
+        }
+        .hero-socials a:hover { color: var(--accent); transform: translateY(-3px); }
+
+        .hero-btns { display: flex; gap: 15px; margin-top: 35px; }
+        
+        .profile-img {
+            width: 320px; height: 320px; border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            border: 4px solid var(--accent);
+            box-shadow: 0 0 30px rgba(0, 210, 255, 0.3);
+            animation: float 5s ease-in-out infinite;
+            flex-shrink: 0;
+            overflow: hidden; 
+            display: flex; align-items: center; justify-content: center;
+        }
+        .profile-img img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+
+        .btn { 
+            display: inline-flex; align-items: center; gap: 10px;
+            background: var(--accent); color: #000; padding: 12px 28px; 
+            border-radius: 10px; text-decoration: none; font-weight: bold; 
+            transition: 0.3s; border: none;
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0, 210, 255, 0.3); }
+        .btn.outline { background: transparent; border: 2px solid var(--accent); color: var(--accent); }
+
+        .about-text { font-size: 1.05rem; line-height: 1.8; text-align: justify; }
+        .about-highlight { color: var(--accent); font-weight: 600; }
+
+        .circular-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 25px; margin: 40px 0; }
+        .circle-box { background: var(--card-bg); padding: 25px; border-radius: 20px; transition: 0.3s; border: 1px solid var(--glass); text-align: center; }
+        .circle-box:hover { transform: translateY(-10px); border-color: var(--accent); }
+        .circle {
+            position: relative; width: 100px; height: 100px; margin: 0 auto 15px;
+            border-radius: 50%; background: conic-gradient(var(--accent) var(--p), #334155 0deg);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .circle::before { content: ""; position: absolute; width: 84px; height: 84px; background: var(--card-bg); border-radius: 50%; }
+        .circle span { position: relative; font-weight: 700; color: var(--accent); font-size: 1.2rem; }
+
+        .tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 20px; text-align: center; margin-top: 30px;}
+
+        .lang-bar { margin-bottom: 15px; }
+        .bar-container { background: #334155; height: 10px; border-radius: 5px; margin-top: 5px; overflow: hidden; }
+        .bar-fill { height: 100%; background: var(--accent); width: 0; transition: 1.5s ease-out; }
+
+        .proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .proj-card { 
+            background: var(--card-bg); padding: 30px; border-radius: 20px; 
+            border: 1px solid var(--glass); transition: 0.4s; position: relative;
+        }
+        .proj-card:hover { transform: scale(1.03); background: rgba(0, 210, 255, 0.05); border-color: var(--accent);}
+        .tag { display: inline-block; padding: 4px 12px; background: rgba(0, 210, 255, 0.1); color: var(--accent); border-radius: 20px; font-size: 0.8rem; margin-top: 10px; margin-right: 5px; }
+
+        @media (max-width: 992px) {
+            nav { padding: 15px 5%; grid-template-columns: 1fr auto auto; }
+            .nav-links {
+                position: fixed; top: 0; right: -100%; width: 260px; height: 100vh;
+                background: var(--card-bg); flex-direction: column; padding: 100px 40px;
+                transition: 0.4s; z-index: 999; box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+            }
+            .nav-links.active { right: 0; }
+            .hamburger { display: block; z-index: 1001; }
+            .hero { flex-direction: column-reverse; text-align: center; gap: 30px; }
+            .hero-socials { justify-content: center; }
+            .hero-btns { justify-content: center; }
+            .social-sidebar { display: none; } /* Afenina amin'ny mobile ny sisiny satria efa hita eo amin'ny accueil */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="social-sidebar">
+        <a href="https://github.com/raharisonDiary" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="https://facebook.com/Dhyar.raharison" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://wa.me/261382955465" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    </div>
+
+    <nav>
+        <div class="logo">DIARY<span>.</span></div>
+        <div class="controls">
+            <button class="btn-ctrl" onclick="toggleLang()" id="langBtn">EN</button>
+            <button class="btn-ctrl" onclick="toggleTheme()"><i id="themeIcon" class="fas fa-moon"></i></button>
+        </div>
+        <div class="nav-right">
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="lang" data-fr="Accueil" data-en="Home">Accueil</a></li>
+                <li><a href="#about" class="lang" data-fr="À Propos" data-en="About">À Propos</a></li>
+                <li><a href="#skills" class="lang" data-fr="Compétences" data-en="Skills">Compétences</a></li>
+                <li><a href="#projects" class="lang" data-fr="Projets" data-en="Projects">Projets</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero reveal">
+        <div class="hero-content">
+            <h5 class="lang" data-fr="Bonjour, je suis" data-en="Hello, I am">Bonjour, je suis</h5>
+            <h1>RAHARISON <span>Narovana Lanja</span></h1>
+            <p style="font-size: 1.1rem; margin-top: 10px; color: var(--text-muted);">Étudiant L2 DevOps | Expert Fullstack MERN & Symfony</p>
+            
+            <div class="hero-socials">
+                <a href="https://github.com/raharisonDiary" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://facebook.com/Dhyar.raharison" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="https://wa.me/261382955465" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="mailto:raharisondiary06@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+            </div>
+
+            <div class="hero-btns">
+                <a href="#contact" class="btn lang" data-fr="Me Contacter" data-en="Contact Me">Me Contacter</a>
+                <a href="Cvdiary.pdf" class="btn outline" download><i class="fas fa-download"></i> Download CV</a>
+            </div>
+        </div>
+        <div class="profile-img">
+            <img src="diary.jpg" alt="Profile Image">
+        </div>
+    </section>
+
+    <section id="about" class="reveal">
+        <h2 class="lang" data-fr="À Propos de Moi" data-en="About Me">À Propos de Moi</h2>
+        <div style="background: var(--card-bg); padding: 40px; border-radius: 20px; border: 1px solid var(--glass); margin-top:20px;">
+            <div class="about-text lang" 
+                data-fr="Actuellement en <span class='about-highlight'>Licence 2 DevOps</span>, je suis un développeur passionné par la fusion entre le développement logiciel et l'efficacité opérationnelle. Mon parcours m'a permis d'acquérir une base solide en ingénierie logicielle, avec une spécialisation marquée pour l'écosystème <span class='about-highlight'>Fullstack</span>. Maîtrisant aussi bien la stack <span class='about-highlight'>MERN</span> (MongoDB, Express, React, Node.js) que le framework <span class='about-highlight'>Symfony</span>."
+                data-en="Currently pursuing a <span class='about-highlight'>Bachelor's in DevOps (Level 2)</span>, I am a developer passionate about merging software development with operational efficiency. My journey has allowed me to build a strong foundation in software engineering, specializing in <span class='about-highlight'>Fullstack</span> (MERN & Symfony).">
+                Actuellement en Licence 2 DevOps, je suis un développeur passionné par la fusion entre le développement logiciel et l'efficacité opérationnelle.
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="reveal">
+        <h2 class="lang" data-fr="Compétences Techniques" data-en="Technical Skills">Compétences Techniques</h2>
+        <div class="circular-grid">
+            <div class="circle-box">
+                <div class="circle" style="--p: 324deg;"><span>90%</span></div>
+                <p>MERN Stack</p>
+                <span class="tag">MongoDB, React, Node</span>
+            </div>
+            <div class="circle-box">
+                <div class="circle" style="--p: 306deg;"><span>85%</span></div>
+                <p>PHP / Symfony</p>
+                <span class="tag">Backend Expert</span>
+            </div>
+            <div class="circle-box">
+                <div class="circle" style="--p: 270deg;"><span>75%</span></div>
+                <p>UI/UX Design</p>
+                <span class="tag">Photoshop / Figma</span>
+            </div>
+        </div>
+
+        <h3 class="lang" data-fr="Outils DevOps & Stack" data-en="DevOps & Tech Tools" style="margin-top:40px; text-align:center;">Outils DevOps & Stack</h3>
+        <div class="tech-grid">
+            <div class="proj-card" style="padding: 20px;">
+                <i class="fab fa-docker" style="font-size: 2.5rem; color: #2496ed;"></i>
+                <p style="margin-top:10px;">Docker</p>
+            </div>
+            <div class="proj-card" style="padding: 20px;">
+                <i class="fab fa-git-alt" style="font-size: 2.5rem; color: #f05032;"></i>
+                <p style="margin-top:10px;">Git</p>
+            </div>
+            <div class="proj-card" style="padding: 20px;">
+                <i class="fas fa-dharmachakra" style="font-size: 2.5rem; color: #326ce5;"></i>
+                <p style="margin-top:10px;">Kubernetes</p>
+            </div>
+            <div class="proj-card" style="padding: 20px;">
+                <i class="fab fa-aws" style="font-size: 2.5rem; color: #ff9900;"></i>
+                <p style="margin-top:10px;">AWS</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="reveal">
+        <h2 class="lang" data-fr="Mes Projets" data-en="My Projects">Mes Projets</h2>
+        <div class="proj-grid">
+            <div class="proj-card">
+                <i class="fas fa-graduation-cap" style="font-size: 2rem; color: var(--accent);"></i>
+                <h3 style="margin: 15px 0;">CoursWeb MERN</h3>
+                <p>Plateforme d'apprentissage en ligne fullstack.</p>
+                <div class="tag">MongoDB</div> <div class="tag">React</div>
+                <div style="margin-top: 15px;"><a href="https://github.com/raharisonDiary" target="_blank" style="color: var(--accent); text-decoration: none; font-size: 0.9rem;"><i class="fab fa-github"></i> GitHub</a></div>
+            </div>
+            <div class="proj-card">
+                <i class="fas fa-boxes" style="font-size: 2rem; color: var(--accent);"></i>
+                <h3 style="margin: 15px 0;">Gestion de Stock</h3>
+                <p>Système robuste réalisé sous Symfony.</p>
+                <div class="tag">PHP</div> <div class="tag">MySQL</div>
+                <div style="margin-top: 15px;"><a href="https://github.com/raharisonDiary" target="_blank" style="color: var(--accent); text-decoration: none; font-size: 0.9rem;"><i class="fab fa-github"></i> GitHub</a></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="reveal">
+        <h2 class="lang" data-fr="Contactez-moi" data-en="Contact Me">Contactez-moi</h2>
+        <div style="margin-top: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+            <a href="https://wa.me/261382955465" target="_blank" style="text-decoration: none;">
+                <div class="proj-card" style="display: flex; align-items: center; gap: 20px; padding: 25px;">
+                    <i class="fab fa-whatsapp" style="font-size: 2.5rem; color: #25D366;"></i>
+                    <div><h4 style="color: var(--text-main);">WhatsApp</h4><p style="color: var(--text-muted); font-size: 0.9rem;">+261 38 29 554 65</p></div>
+                </div>
+            </a>
+            <a href="mailto:raharisondiary06@gmail.com" style="text-decoration: none;">
+                <div class="proj-card" style="display: flex; align-items: center; gap: 20px; padding: 25px;">
+                    <i class="fas fa-envelope" style="font-size: 2.3rem; color: var(--accent);"></i>
+                    <div><h4 style="color: var(--text-main);">Email</h4><p style="color: var(--text-muted); font-size: 0.9rem;">raharisondiary06@gmail.com</p></div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <footer style="padding: 40px 8%; background: var(--card-bg); border-top: 1px solid var(--glass); text-align: center; margin-top: 50px;">
+        <div class="logo" style="margin-bottom: 20px;">DIARY<span>.</span></div>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">&copy; 2026 RAHARISON Narovana Lanja. Made with ❤️</p>
+        <div style="display: flex; justify-content: center; gap: 20px;">
+            <a href="https://github.com/raharisonDiary" target="_blank" style="color: var(--text-muted); font-size: 1.2rem;"><i class="fab fa-github"></i></a>
+            <a href="https://facebook.com/Dhyar.raharison" target="_blank" style="color: var(--text-muted); font-size: 1.2rem;"><i class="fab fa-facebook"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.onclick = () => navLinks.classList.toggle('active');
+        
+        function toggleTheme() {
+            const root = document.documentElement;
+            const isDark = root.getAttribute('data-theme') === 'dark';
+            root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            document.getElementById('themeIcon').className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+        }
+
+        let currentLang = 'fr';
+        function toggleLang() {
+            currentLang = currentLang === 'fr' ? 'en' : 'fr';
+            document.getElementById('langBtn').innerText = currentLang === 'fr' ? 'EN' : 'FR';
+            document.querySelectorAll('.lang').forEach(el => {
+                const text = el.getAttribute(`data-${currentLang}`);
+                if(text) el.innerHTML = text;
+            });
+        }
+
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if(e.isIntersecting) {
+                    e.target.classList.add('reveal');
+                    e.target.querySelectorAll('.bar-fill').forEach(b => b.style.width = b.getAttribute('data-w'));
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('section').forEach(s => obs.observe(s));
+    </script>
+</body>
+</html>
